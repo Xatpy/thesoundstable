@@ -19,7 +19,10 @@ jobs:
           corepack enable
           corepack yarn install --frozen-lockfile
           corepack yarn test:ci
-          corepack yarn build
+
+      - name: Build
+        if: github.event_name != 'push' # on push, the deploy job builds it (yarn predeploy)
+        run: corepack yarn build
 
   deploy:
     if: github.event_name == 'push'
